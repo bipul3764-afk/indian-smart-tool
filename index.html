@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Indian Smart Tool — Converters</title>
+
+  <!-- Optional small icon library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/6.6.6/css/flag-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-dark: #0b0f14;
+      --card-dark: #0f1720;
+      --text-dark: #e6e9ee;
+      --accent-purple: #7c3aed; /* premium purple */
+      --button: #8b5cf6;
+      --muted: #98a0ad;
+      --glass: rgba(255,255,255,0.04);
+    }
+    body.light {
+      --bg-dark: #f4f6fb;
+      --card-dark: #ffffff;
+      --text-dark: #0b1220;
+      --muted: #5b6b7a;
+      --accent-purple: #6d28d9;
+      --button: #7c3aed;
+      --glass: rgba(0,0,0,0.04);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg-dark), #071023);
+      color:var(--text-dark);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      transition:background .25s, color .25s;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:24px;
+      align-items:start;
+    }
+
+    /* Left (tools area) */
+    .panel{
+      background:var(--card-dark);
+      border-radius:14px;
+      padding:20px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    header.site-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:46px;height:46px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent-purple), #9f7aea);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      box-shadow: 0 6px 18px rgba(124,58,237,0.18);
+      font-size:18px;
+    }
+    h1{font-size:18px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    /* Tabs */
+    .tabs{
+      display:flex;
+      gap:8px;
+      margin:12px 0 18px 0;
+      flex-wrap:wrap;
+    }
+    .tab-btn{
+      padding:8px 12px;
+      border-radius:10px;
+      border:1px solid transparent;
+      background:transparent;
+      color:var(--muted);
+      cursor:pointer;
+      font-weight:600;
+    }
+    .tab-btn.active{
+      background: linear-gradient(90deg, rgba(124,58,237,0.12), rgba(124,58,237,0.06));
+      color:var(--text-dark);
+      border-color: rgba(124,58,237,0.22);
+      box-shadow: 0 6px 20px rgba(124,58,237,0.06);
+    }
+
+    /* converters area */
+    .tool{
+      display:none;
+      margin-top:8px;
+    }
+    .tool.active{display:block}
+
+    .row{display:flex;gap:10px;align-items:center}
+    input[type="number"], select, .text-input {
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:var(--glass);
+      color:inherit;
+      font-size:15px;
+      outline:none;
+    }
+    .controls {display:grid;grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+
+    button.primary{
+      padding:10px 14px;
+      border-radius:10px;
+      border:0;
+      background:var(--button);
+      color:white;
+      cursor:pointer;
+      font-weight:700;
+    }
+    button.ghost{
+      padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);
+      cursor:pointer;
+    }
+
+    .result{
+      margin-top:12px;
+      padding:12px;border-radius:10px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.03), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.02);
+      font-weight:700;
+      font-size:16px;
+    }
+
+    /* Right column (info / theme) */
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:stretch;
+    }
+    .card-side{background:var(--card-dark);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.03)}
+    .theme-toggle{display:flex;gap:8px;align-items:center;justify-content:space-between}
+
+    footer.small{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .wrap{grid-template-columns:1fr; padding:0}
+      .panel{order:2}
+      .side{order:1}
+    }
+
+    /* small helper */
+    .muted {color:var(--muted); font-weight:600}
+    .tiny{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- LEFT: Tools -->
+    <div class="panel">
+      <header class="site-head">
+        <div class="brand">
+          <div class="logo">IS</div>
+          <div>
+            <h1>Indian Smart Tool</h1>
+            <p class="lead">All-in-one converters — Currency, Temperature, Length, Weight</p>
+          </div>
+        </div>
+
+        <div class="tiny">Made by Bipul Sarder</div>
+      </header>
+
+      <!-- tabs -->
+      <div class="tabs" role="tablist" aria-label="converter tabs">
+        <button class="tab-btn active" data-tab="currency">Currency</button>
+        <button class="tab-btn" data-tab="temperature">Temperature</button>
+        <button class="tab-btn" data-tab="length">Length</button>
+        <button class="tab-btn" data-tab="weight">Weight</button>
+      </div>
+
+      <!-- Currency Tool -->
+      <section id="currency" class="tool active" aria-hidden="false">
+        <div class="tiny">Live rates (source: exchangerate-api)</div>
+        <div style="margin-top:10px">
+          <input id="cur-amount" type="number" placeholder="Enter amount (eg. 100)" />
+          <div class="controls">
+            <select id="cur-from"></select>
+            <select id="cur-to"></select>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="primary" id="convertBtn">Convert</button>
+            <button class="ghost" id="swapBtn" title="Swap currencies">Swap</button>
+          </div>
+
+          <div id="cur-result" class="result">Result will appear here</div>
+          <div id="cur-note" class="tiny" style="margin-top:8px">Tip: If rates fail to load, check your network or try later.</div>
+        </div>
+      </section>
+
+      <!-- Temperature Tool -->
+      <section id="temperature" class="tool" aria-hidden="true">
+        <div class="tiny">Quick temperature conversions</div>
+        <div style="margin-top:10px">
+          <div class="row" style="gap:8px">
+            <input id="temp-input" type="number" placeholder="Enter value" />
+            <select id="temp-from" class="text-input">
+              <option value="C">Celsius (°C)</option>
+              <option value="F">Fahrenheit (°F)</option>
+              <option value="K">Kelvin (K)</option>
+            </select>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="primary" id="temp-convert">Convert</button>
+            <button class="ghost" id="temp-clear">Clear</button>
+          </div>
+
+          <div id="temp-result" class="result">—</div>
+        </div>
+      </section>
+
+      <!-- Length Tool -->
+      <section id="length" class="tool" aria-hidden="true">
+        <div class="tiny">Length conversions between common units</div>
+        <div style="margin-top:10px">
+          <input id="len-input" type="number" placeholder="Enter value" />
+          <div class="controls">
+            <select id="len-from">
+              <option value="m">Meter (m)</option>
+              <option value="km">Kilometer (km)</option>
+              <option value="cm">Centimeter (cm)</option>
+              <option value="mm">Millimeter (mm)</option>
+              <option value="mi">Mile (mi)</option>
+              <option value="yd">Yard (yd)</option>
+              <option value="ft">Foot (ft)</option>
+              <option value="in">Inch (in)</option>
+            </select>
+            <select id="len-to">
+              <option value="m">Meter (m)</option>
+              <option value="km">Kilometer (km)</option>
+              <option value="cm">Centimeter (cm)</option>
+              <option value="mm">Millimeter (mm)</option>
+              <option value="mi">Mile (mi)</option>
+              <option value="yd">Yard (yd)</option>
+              <option value="ft">Foot (ft)</option>
+              <option value="in">Inch (in)</option>
+            </select>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="primary" id="len-convert">Convert</button>
+            <button class="ghost" id="len-clear">Clear</button>
+          </div>
+
+          <div id="len-result" class="result">—</div>
+        </div>
+      </section>
+
+      <!-- Weight Tool -->
+      <section id="weight" class="tool" aria-hidden="true">
+        <div class="tiny">Weight conversions</div>
+        <div style="margin-top:10px">
+          <input id="wt-input" type="number" placeholder="Enter value" />
+          <div class="controls">
+            <select id="wt-from">
+              <option value="kg">Kilogram (kg)</option>
+              <option value="g">Gram (g)</option>
+              <option value="mg">Milligram (mg)</option>
+              <option value="lb">Pound (lb)</option>
+              <option value="oz">Ounce (oz)</option>
+            </select>
+            <select id="wt-to">
+              <option value="kg">Kilogram (kg)</option>
+              <option value="g">Gram (g)</option>
+              <option value="mg">Milligram (mg)</option>
+              <option value="lb">Pound (lb)</option>
+              <option value="oz">Ounce (oz)</option>
+            </select>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="primary" id="wt-convert">Convert</button>
+            <button class="ghost" id="wt-clear">Clear</button>
+          </div>
+
+          <div id="wt-result" class="result">—</div>
+        </div>
+      </section>
+
+    </div> <!-- end panel -->
+
+    <!-- RIGHT: Side column -->
+    <aside class="side">
+      <div class="card-side">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:800">Indian Smart Tool</div>
+            <div class="tiny">Premium | Simple | Fast</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:18px;color:var(--accent-purple);font-weight:800">IS</div>
+            <div style="font-size:12px;color:var(--muted)">v1.0</div>
+          </div>
+        </div>
+
+        <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:12px 0">
+
+        <div class="theme-toggle">
+          <div>
+            <div style="font-weight:700">Theme</div>
+            <div class="tiny">Toggle light / dark</div>
+          </div>
+          <div>
+            <label style="display:inline-flex;align-items:center;gap:8px">
+              <input id="theme-checkbox" type="checkbox" />
+              <span class="tiny">Light</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-side">
+        <div style="font-weight:700">How to publish</div>
+        <div class="tiny" style="margin-top:8px">
+          1. Save this file as <code>index.html</code>.<br>
+          2. Drag & drop to <strong>Netlify Drop</strong> or push to GitHub Pages.<br>
+          3. Share the link and start getting visitors.
+        </div>
+      </div>
+
+      <div class="card-side">
+        <div style="font-weight:700">Credits</div>
+        <div class="tiny" style="margin-top:8px">Made by Bipul Sarder • Indian Smart Tool</div>
+      </div>
+
+      <footer class="small">Tip: For currency accuracy, use a reliable API key for production.</footer>
+    </aside>
+
+  </div> <!-- wrap -->
+
+  <!-- Script: functionality -->
+  <script>
+    /* -------------------------
+       Tab handling
+    --------------------------*/
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tools = document.querySelectorAll('.tool');
+    tabBtns.forEach(b=>{
+      b.addEventListener('click', ()=> {
+        tabBtns.forEach(x=>x.classList.remove('active'));
+        tools.forEach(t=>{ t.classList.remove('active'); t.setAttribute('aria-hidden','true');});
+        b.classList.add('active');
+        const id = b.getAttribute('data-tab');
+        const panel = document.getElementById(id);
+        panel.classList.add('active');
+        panel.setAttribute('aria-hidden','false');
+        // small UX: focus first input in panel
+        const firstInput = panel.querySelector('input,select,button');
+        if(firstInput) firstInput.focus();
+      });
+    });
+
+    /* -------------------------
+       Theme toggle
+    --------------------------*/
+    const themeCheckbox = document.getElementById('theme-checkbox');
+    const prefersLight = false;
+    if(prefersLight) document.body.classList.add('light'); // optional default
+    themeCheckbox.addEventListener('change', ()=>{
+      document.body.classList.toggle('light', themeCheckbox.checked);
+    });
+
+    /* -------------------------
+       CURRENCY: rates & conversion
+       (uses exchangerate-api public endpoint)
+    --------------------------*/
+    const API_URL = 'https://api.exchangerate-api.com/v4/latest/USD';
+    let rates = null;
+
+    const curFrom = document.getElementById('cur-from');
+    const curTo = document.getElementById('cur-to');
+    const curAmount = document.getElementById('cur-amount');
+    const curResult = document.getElementById('cur-result');
+    const convertBtn = document.getElementById('convertBtn');
+    const swapBtn = document.getElementById('swapBtn');
+
+    async function loadRates(){
+      curResult.textContent = 'Loading rates...';
+      try{
+        const res = await fetch(API_URL);
+        if(!res.ok) throw new Error('Network response not ok');
+        const data = await res.json();
+        rates = data.rates;
+        populateCurrencies();
+        curResult.textContent = 'Rates loaded — ready to convert';
+      }catch(err){
+        console.error('Rates error', err);
+        curResult.textContent = 'Could not load rates. Try reloading.';
+      }
+    }
+
+    function populateCurrencies(){
+      // Clear existing
+      curFrom.innerHTML = '';
+      curTo.innerHTML = '';
+      const codes = Object.keys(rates).sort();
+      codes.forEach(code=>{
+        const opt1 = document.createElement('option');
+        opt1.value = code;
+        opt1.innerText = code;
+        curFrom.appendChild(opt1);
+        const opt2 = opt1.cloneNode(true);
+        curTo.appendChild(opt2);
+      });
+      curFrom.value = 'USD';
+      curTo.value = 'INR';
+    }
+
+    function convertCurrency(){
+      const amt = parseFloat(curAmount.value || '0');
+      if(!rates){
+        curResult.textContent = 'Rates not loaded. Please wait or reload.';
+        return;
+      }
+      if(isNaN(amt)){
+        curResult.textContent = 'Enter a valid number';
+        return;
+      }
+      const from = curFrom.value;
+      const to = curTo.value;
+      const inUSD = amt / rates[from]; // convert from 'from' to USD
+      const out = inUSD * rates[to];
+      curResult.innerHTML = `${amt} <strong>${from}</strong> = <strong>${out.toFixed(4)}</strong> ${to}`;
+    }
+
+    swapBtn.addEventListener('click', ()=>{
+      const a = curFrom.value;
+      curFrom.value = curTo.value;
+      curTo.value = a;
+      convertCurrency();
+    });
+
+    convertBtn.addEventListener('click', convertCurrency);
+
+    // load rates on start
+    loadRates();
+
+    /* -------------------------
+       TEMPERATURE
+    --------------------------*/
+    const tempInput = document.getElementById('temp-input');
+    const tempFrom = document.getElementById('temp-from');
+    const tempConvertBtn = document.getElementById('temp-convert');
+    const tempClearBtn = document.getElementById('temp-clear');
+    const tempResult = document.getElementById('temp-result');
+
+    function cToF(c){ return (c * 9/5) + 32; }
+    function fToC(f){ return (f - 32) * 5/9; }
+    function cToK(c){ return c + 273.15; }
+    function kToC(k){ return k - 273.15; }
+
+    tempConvertBtn.addEventListener('click', ()=>{
+      const v = parseFloat(tempInput.value);
+      if(isNaN(v)){ tempResult.textContent = 'Enter a number'; return; }
+      const from = tempFrom.value;
+      let c;
+      if(from === 'C') c = v;
+      if(from === 'F') c = fToC(v);
+      if(from === 'K') c = kToC(v);
+      const f = cToF(c);
+      const k = cToK(c);
+      tempResult.innerHTML = `${v} ${from} → <strong>${c.toFixed(2)} °C</strong> | <strong>${f.toFixed(2)} °F</strong> | <strong>${k.toFixed(2)} K</strong>`;
+    });
+
+    tempClearBtn.addEventListener('click', ()=>{
+      tempInput.value = '';
+      tempResult.textContent = '—';
+    });
+
+    /* -------------------------
+       LENGTH
+    --------------------------*/
+    const lenInput = document.getElementById('len-input');
+    const lenFrom = document.getElementById('len-from');
+    const lenTo = document.getElementById('len-to');
+    const lenConvert = document.getElementById('len-convert');
+    const lenClear = document.getElementById('len-clear');
+    const lenResult = document.getElementById('len-result');
+
+    // base unit: meter
+    const lengthFactors = {
+      m: 1,
+      km: 1000,
+      cm: 0.01,
+      mm: 0.001,
+      mi: 1609.344,
+      yd: 0.9144,
+      ft: 0.3048,
+      in: 0.0254
+    };
+
+    lenConvert.addEventListener('click', ()=>{
+      const v = parseFloat(lenInput.value);
+      if(isNaN(v)){ lenResult.textContent = 'Enter a number'; return; }
+      const from = lenFrom.value;
+      const to = lenTo.value;
+      const inMeters = v * lengthFactors[from];
+      const out = inMeters / lengthFactors[to];
+      lenResult.innerHTML = `${v} ${from} = <strong>${(+out.toFixed(6))}</strong> ${to}`;
+    });
+
+    lenClear.addEventListener('click', ()=>{
+      lenInput.value=''; lenResult.textContent='—';
+    });
+
+    /* -------------------------
+       WEIGHT
+    --------------------------*/
+    const wtInput = document.getElementById('wt-input');
+    const wtFrom = document.getElementById('wt-from');
+    const wtTo = document.getElementById('wt-to');
+    const wtConvert = document.getElementById('wt-convert');
+    const wtClear = document.getElementById('wt-clear');
+    const wtResult = document.getElementById('wt-result');
+
+    // base: kilogram
+    const weightFactors = {
+      kg: 1,
+      g: 0.001,
+      mg: 0.000001,
+      lb: 0.45359237,
+      oz: 0.028349523125
+    };
+
+    wtConvert.addEventListener('click', ()=>{
+      const v = parseFloat(wtInput.value);
+      if(isNaN(v)){ wtResult.textContent = 'Enter a number'; return; }
+      const from = wtFrom.value;
+      const to = wtTo.value;
+      const inKg = v * weightFactors[from];
+      const out = inKg / weightFactors[to];
+      wtResult.innerHTML = `${v} ${from} = <strong>${(+out.toFixed(6))}</strong> ${to}`;
+    });
+
+    wtClear.addEventListener('click', ()=>{ wtInput.value=''; wtResult.textContent='—' });
+
+    /* -------------------------
+       Nice UX: enter key triggers convert for focused tools
+    --------------------------*/
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){
+        const activeTab = document.querySelector('.tab-btn.active').getAttribute('data-tab');
+        if(activeTab === 'currency') convertCurrency();
+        if(activeTab === 'temperature') tempConvertBtn.click();
+        if(activeTab === 'length') lenConvert.click();
+        if(activeTab === 'weight') wtConvert.click();
+      }
+    });
+
+  </script>
+</body>
+</html>
